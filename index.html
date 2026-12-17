@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Four Digit Challenge</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2e;--panel2:#18233b;--line:#293653;--text:#f4f7ff;--muted:#9eabc4;--accent:#79a7ff;--green:#73d6ad;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#172746 0%,var(--bg) 58%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:13px 17px;font-weight:750;background:var(--accent);color:#071226}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#263552;color:var(--text);border:1px solid #3a4a68}.danger{background:#5b2937;color:#ffe8ed;border:1px solid #8a4054}.small{padding:9px 12px;font-size:13px}
+.wrap{width:min(920px,100%);margin:0 auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:34px}.brand{font-size:14px;font-weight:850;letter-spacing:.13em;color:#b6c9ef;text-transform:uppercase}.host-open{font-size:13px}
+.hero{text-align:center;margin:0 auto 28px;max-width:650px}.eyebrow{color:var(--accent);font-size:12px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(34px,7vw,58px);letter-spacing:-.045em;line-height:1.04;margin:12px 0}.hero p{color:var(--muted);line-height:1.6;margin:0}
+.panel{background:linear-gradient(145deg,rgba(23,34,58,.96),rgba(15,23,41,.98));border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,32px);box-shadow:0 22px 70px #0004}
+.status{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--muted);font-size:14px;margin-bottom:22px}.dot{width:8px;height:8px;border-radius:50%;background:#8995aa}.dot.live{background:var(--green);box-shadow:0 0 14px #73d6ad88}
+form{display:grid;gap:14px;max-width:420px;margin:0 auto}label{display:block;font-size:12px;font-weight:800;color:#bdc9de;margin:0 0 7px 2px;letter-spacing:.04em}input{width:100%;background:#0b1325;border:1px solid #344360;color:white;border-radius:12px;padding:14px 15px;outline:none}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #79a7ff22}.digits{font-size:26px;letter-spacing:.35em;text-align:center;font-weight:800}.full{width:100%}.message{min-height:22px;text-align:center;color:var(--muted);font-size:13px;margin-top:13px}.message.good{color:var(--green)}.message.bad{color:var(--red)}
+.waiting,.ended{text-align:center;padding:14px 0}.waiting h2,.ended h2{font-size:25px;margin:0 0 8px}.waiting p,.ended p{color:var(--muted);margin:0}.answer{font-size:clamp(48px,12vw,76px);font-weight:900;letter-spacing:.22em;margin:14px 0;color:var(--green)}
+.rules{text-align:center;color:#8795b0;font-size:12px;margin:18px auto 0;max-width:500px;line-height:1.55}
+.overlay{position:fixed;inset:0;background:#050914d9;display:none;align-items:flex-start;justify-content:center;padding:18px;overflow:auto;z-index:5}.overlay.show{display:flex}.modal{width:min(760px,100%);margin:25px auto;background:#111a2e;border:1px solid #344360;border-radius:20px;padding:22px;box-shadow:0 25px 90px #0009}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.modal h2{margin:0;font-size:23px}.close{background:transparent;color:var(--muted);font-size:24px;padding:2px 8px}.host-login{max-width:360px;margin:0 auto}.host-controls{display:none}.host-controls.visible{display:block}.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.host-section{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}.host-section h3{font-size:15px;margin:0 0 12px}.secret-row{display:grid;grid-template-columns:1fr auto;gap:10px}.guess-list{display:grid;gap:9px;max-height:320px;overflow:auto}.guess{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0c1528;border:1px solid #273650;border-radius:12px;padding:11px 12px}.guess strong{font-size:19px;letter-spacing:.18em}.guess small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.empty{color:var(--muted);font-size:13px;padding:12px 0}.host-note{color:var(--muted);font-size:12px;line-height:1.5;margin-top:12px}
+@media(max-width:540px){.wrap{padding:20px 13px 42px}.top{margin-bottom:28px}.panel{border-radius:18px}.control-grid{grid-template-columns:1fr}.secret-row{grid-template-columns:1fr}.guess{align-items:flex-start}.modal{padding:17px}.hero p{font-size:14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div class="brand">FOUR DIGIT CHALLENGE</div><button class="secondary small host-open" id="openHost">Host controls</button></header>
+  <section class="hero"><div class="eyebrow">One number. No clues.</div><h1>Can you guess<br>the four digits?</h1><p>Submit your four-digit guess. There are no hints, colors, or right-or-wrong messages. The answer is revealed when the host ends the game.</p></section>
+  <section class="panel">
+    <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Connecting to game…</span></div>
+    <div id="playerArea">
+      <form id="guessForm">
+        <div><label for="playerName">YOUR NAME</label><input id="playerName" maxlength="24" autocomplete="nickname" placeholder="Enter your name" required></div>
+        <div><label for="guessInput">YOUR FOUR-DIGIT GUESS</label><input id="guessInput" class="digits" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" placeholder="0000" required></div>
+        <button class="full" id="submitGuess" type="submit">Submit guess</button>
+      </form>
+      <div class="message" id="playerMessage" aria-live="polite"></div>
+    </div>
+    <div class="waiting" id="waitingArea" hidden><h2>Waiting for the host</h2><p>The game hasn't started yet. Check back soon.</p></div>
+    <div class="ended" id="endedArea" hidden><h2>Game over</h2><p>The secret number was</p><div class="answer" id="answerText">----</div><p id="winnerText">Thanks for playing.</p></div>
+  </section>
+  <p class="rules">The game stays online even when the host closes their browser. Your guess is saved when submitted.</p>
+</main>
+
+<div class="overlay" id="hostOverlay" role="dialog" aria-modal="true" aria-labelledby="hostTitle">
+ <section class="modal">
+  <div class="modal-head"><h2 id="hostTitle">Host controls</h2><button class="close" id="closeHost" aria-label="Close">×</button></div>
+  <div class="host-login" id="hostLogin">
+   <form id="hostLoginForm"><div><label for="hostPin">HOST PIN</label><input id="hostPin" type="password" inputmode="numeric" maxlength="20" placeholder="Enter host PIN" required></div><button class="full" type="submit">Unlock controls</button></form>
+   <div class="message" id="hostLoginMessage" aria-live="polite"></div>
+  </div>
+  <div class="host-controls" id="hostControls">
+   <div class="status"><span class="dot live"></span><span id="hostStatus">Host access unlocked</span></div>
+   <div class="host-section" style="border-top:0;padding-top:0;margin-top:0">
+    <h3>Secret number</h3>
+    <div class="secret-row"><input id="secretInput" class="digits" inputmode="numeric" maxlength="4" placeholder="0000"><button id="saveSecret">Save number</button></div>
+    <div class="host-note">Saving a new number starts a fresh round and clears the current round's guess list.</div>
+   </div>
+   <div class="control-grid">
+    <button id="startGame">Start game</button>
+    <button class="secondary" id="endGame">End & reveal</button>
+    <button class="danger" id="resetGame">Reset game</button>
+    <button class="secondary" id="refreshHost">Refresh guesses</button>
+   </div>
+   <div class="host-section"><h3>Submitted guesses <span id="guessTotal" style="color:var(--muted);font-weight:500"></span></h3><div class="guess-list" id="guessList"><div class="empty">No guesses yet.</div></div></div>
+   <div class="host-note" id="hostMessage" aria-live="polite"></div>
+   <div style="text-align:right;margin-top:16px"><button class="secondary small" id="lockHost">Lock host controls</button></div>
+  </div>
+ </section>
+</div>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+
+const SUPABASE_URL = "https://ykwispjdmmccqkspmjqv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_MWX2TtioqU1AsqRVy3oSkg_7W0aho1Y";
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = (id) => document.getElementById(id);
+let hostPin = "";
+let pollTimer = null;
+let currentStatus = "waiting";
+
+function message(el, text, type="") { el.textContent = text; el.className = "message" + (type ? " " + type : ""); }
+function setStatus(status) {
+ currentStatus = status;
+ const labels = {waiting:"Waiting for the host to start",active:"Game is live — guesses are open",ended:"Game ended — answer revealed"};
+ $("statusText").textContent = labels[status] || "Connecting to game…";
+ $("statusDot").className = "dot" + (status === "active" ? " live" : "");
+ $("guessForm").hidden = status !== "active";
+ $("waitingArea").hidden = status !== "waiting";
+ $("endedArea").hidden = status !== "ended";
+}
+async function loadState() {
+ const {data,error} = await supabase.rpc("fdc_get_state");
+ if(error) { $("statusText").textContent = "Could not connect. Refresh the page."; return; }
+ setStatus(data.status);
+ if(data.status === "ended") {
+   $("answerText").textContent = data.answer || "----";
+   $("winnerText").textContent = data.winner ? "Winner: " + data.winner.name : "Thanks for playing.";
+ }
+}
+async function refreshHost() {
+ if(!hostPin) return;
+ const {data,error} = await supabase.rpc("fdc_host_view",{p_pin:hostPin});
+ if(error || !data?.ok) { $("hostMessage").textContent = data?.message || error?.message || "Could not load host view."; return; }
+ $("hostStatus").textContent = "Game status: " + data.status;
+ $("secretInput").value = data.secret_code || "";
+ $("guessTotal").textContent = "(" + data.guess_count + ")";
+ const list = $("guessList"); list.replaceChildren();
+ if(!data.guesses.length) { const e=document.createElement("div"); e.className="empty"; e.textContent="No guesses yet."; list.append(e); return; }
+ for(const item of data.guesses) {
+   const row=document.createElement("div"); row.className="guess";
+   const info=document.createElement("div");
+   const name=document.createElement("strong"); name.textContent=item.name;
+   const meta=document.createElement("small"); meta.textContent=new Date(item.submitted_at).toLocaleString();
+   info.append(name,meta);
+   const right=document.createElement("div"); right.style.display="flex"; right.style.alignItems="center"; right.style.gap="10px";
+   const number=document.createElement("strong"); number.textContent=item.guess;
+   right.append(number);
+   if(item.is_winner) { const tag=document.createElement("span"); tag.textContent="WINNER"; tag.style.color="var(--green)"; tag.style.fontSize="10px"; tag.style.fontWeight="900"; right.append(tag); }
+   else { const win=document.createElement("button"); win.className="secondary small"; win.textContent="Pick winner"; win.addEventListener("click",()=>hostAction("winner",null,item.id)); right.append(win); }
+   row.append(info,right); list.append(row);
+ }
+}
+async function hostAction(action, secret=null, guessId=null) {
+ const {data,error} = await supabase.rpc("fdc_host_action",{p_pin:hostPin,p_action:action,p_secret_code:secret,p_guess_id:guessId});
+ if(error || !data?.ok) { $("hostMessage").textContent = data?.message || error?.message || "Action failed."; return; }
+ $("hostMessage").textContent = data.message || "Updated.";
+ await refreshHost(); await loadState();
+}
+$("guessInput").addEventListener("input", e => { e.target.value=e.target.value.replace(/\D/g,"").slice(0,4); });
+$("secretInput").addEventListener("input", e => { e.target.value=e.target.value.replace(/\D/g,"").slice(0,4); });
+$("guessForm").addEventListener("submit", async e => {
+ e.preventDefault();
+ const name=$("playerName").value.trim(), guess=$("guessInput").value;
+ if(!name || !/^\d{4}$/.test(guess)) { message($("playerMessage"),"Enter your name and exactly four digits.","bad"); return; }
+ $("submitGuess").disabled=true;
+ const {data,error}=await supabase.rpc("fdc_submit_guess",{p_name:name,p_guess:guess});
+ $("submitGuess").disabled=false;
+ if(error || !data?.ok) { message($("playerMessage"),data?.message || error?.message || "Could not submit guess.","bad"); return; }
+ $("guessInput").value="";
+ message($("playerMessage"),"Guess submitted. No clues will be given.","good");
+});
+$("openHost").addEventListener("click",()=>{ $("hostOverlay").classList.add("show"); if(hostPin) { $("hostLogin").hidden=true; $("hostControls").classList.add("visible"); refreshHost(); } });
+$("closeHost").addEventListener("click",()=> $("hostOverlay").classList.remove("show"));
+$("hostOverlay").addEventListener("click",e=>{if(e.target===$("hostOverlay")) $("hostOverlay").classList.remove("show");});
+$("hostLoginForm").addEventListener("submit",async e=>{
+ e.preventDefault(); const pin=$("hostPin").value;
+ const {data,error}=await supabase.rpc("fdc_host_view",{p_pin:pin});
+ if(error || !data?.ok) { message($("hostLoginMessage"),data?.message || error?.message || "Unable to unlock.","bad"); return; }
+ hostPin=pin; $("hostLogin").hidden=true; $("hostControls").classList.add("visible"); $("hostMessage").textContent="Host controls unlocked."; await refreshHost();
+});
+$("saveSecret").addEventListener("click",()=>{const code=$("secretInput").value;if(!/^\d{4}$/.test(code)){$("hostMessage").textContent="Enter exactly four digits.";return;}hostAction("set_secret",code);});
+$("startGame").addEventListener("click",()=>hostAction("start"));
+$("endGame").addEventListener("click",()=>hostAction("end"));
+$("resetGame").addEventListener("click",()=>{if(confirm("Start a completely fresh round? The current guesses will no longer appear."))hostAction("reset");});
+$("refreshHost").addEventListener("click",refreshHost);
+$("lockHost").addEventListener("click",()=>{hostPin="";$("hostPin").value="";$("hostLogin").hidden=false;$("hostControls").classList.remove("visible");message($("hostLoginMessage"),"Host controls locked.");});
+await loadState();
+pollTimer=setInterval(async()=>{await loadState();if(hostPin)await refreshHost();},4000);
+</script>
+</body>
+</html>
