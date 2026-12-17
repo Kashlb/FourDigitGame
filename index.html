@@ -23,7 +23,7 @@ form{display:grid;gap:14px;max-width:420px;margin:0 auto}label{display:block;fon
 <body>
 <main class="wrap">
   <header class="top"><div class="brand">FOUR DIGIT CHALLENGE</div><button class="secondary small host-open" id="openHost">Host controls</button></header>
-  <section class="hero"><div class="eyebrow">One number. No clues.</div><h1>Can you guess<br>the four digits?</h1><p>Submit your four-digit guess. There are no hints, colors, or right-or-wrong messages. The round ends automatically when someone guesses the number, and the winner's name stays on screen until the next round is won.</p></section>
+  <section class="hero"><div class="eyebrow">One number. No clues.</div><h1>Can you guess<br>the four digits?</h1><p>Submit your four-digit guess and get instant RIGHT or WRONG feedback. The round ends automatically when someone guesses the number, and the winner's name stays on screen until the next round is won.</p></section>
   <section class="panel">
     <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Connecting to game…</span></div>
     <div id="playerArea">
@@ -140,7 +140,7 @@ $("guessForm").addEventListener("submit", async e => {
  $("submitGuess").disabled=false;
  if(error || !data?.ok) { message($("playerMessage"),data?.message || error?.message || "Could not submit guess.","bad"); return; }
  $("guessInput").value="";
- message($("playerMessage"),"Guess submitted. No clues will be given.","good");
+ message($("playerMessage"),data.is_correct ? "RIGHT! You guessed the number!" : "WRONG. Try another guess.",data.is_correct ? "good" : "bad");
 });
 $("openHost").addEventListener("click",()=>{ $("hostOverlay").classList.add("show"); if(hostPin) { $("hostLogin").hidden=true; $("hostControls").classList.add("visible"); refreshHost(); } });
 $("closeHost").addEventListener("click",()=> $("hostOverlay").classList.remove("show"));
