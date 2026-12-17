@@ -23,7 +23,7 @@ form{display:grid;gap:14px;max-width:420px;margin:0 auto}label{display:block;fon
 <body>
 <main class="wrap">
   <header class="top"><div class="brand">FOUR DIGIT CHALLENGE</div><button class="secondary small host-open" id="openHost">Host controls</button></header>
-  <section class="hero"><div class="eyebrow">One number. No clues.</div><h1>Can you guess<br>the four digits?</h1><p>Submit your four-digit guess. There are no hints, colors, or right-or-wrong messages. The answer is revealed when the host ends the game.</p></section>
+  <section class="hero"><div class="eyebrow">One number. No clues.</div><h1>Can you guess<br>the four digits?</h1><p>Submit your four-digit guess. There are no hints, colors, or right-or-wrong messages. The round ends automatically when someone guesses the number, and the winner's name stays on screen until the next round is won.</p></section>
   <section class="panel">
     <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Connecting to game…</span></div>
     <div id="playerArea">
@@ -35,7 +35,7 @@ form{display:grid;gap:14px;max-width:420px;margin:0 auto}label{display:block;fon
       <div class="message" id="playerMessage" aria-live="polite"></div>
     </div>
     <div class="waiting" id="waitingArea" hidden><h2>Waiting for the host</h2><p>The game hasn't started yet. Check back soon.</p></div>
-    <div class="ended" id="endedArea" hidden><h2>Game over</h2><p>The secret number was</p><div class="answer" id="answerText">----</div><p id="winnerText">Thanks for playing.</p></div>
+    <div class="ended" id="endedArea" hidden><h2>Winner!</h2><p>The secret number was</p><div class="answer" id="answerText">----</div><p id="winnerText">A new round will begin when the host presses Start.</p></div>
   </section>
   <p class="rules">The game stays online even when the host closes their browser. Your guess is saved when submitted.</p>
 </main>
@@ -52,11 +52,11 @@ form{display:grid;gap:14px;max-width:420px;margin:0 auto}label{display:block;fon
    <div class="host-section" style="border-top:0;padding-top:0;margin-top:0">
     <h3>Secret number</h3>
     <div class="secret-row"><input id="secretInput" class="digits" inputmode="numeric" maxlength="4" placeholder="0000"><button id="saveSecret">Save number</button></div>
-    <div class="host-note">Saving a new number starts a fresh round and clears the current round's guess list.</div>
+    <div class="host-note">Leave this blank and press Start to generate a random four-digit number. Or enter your own number and save it first. A new round clears the previous round's guesses.</div>
    </div>
    <div class="control-grid">
     <button id="startGame">Start game</button>
-    <button class="secondary" id="endGame">End & reveal</button>
+    <button class="secondary" id="endGame">End round</button>
     <button class="danger" id="resetGame">Reset game</button>
     <button class="secondary" id="refreshHost">Refresh guesses</button>
    </div>
